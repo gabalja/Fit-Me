@@ -1,3 +1,11 @@
+> **My role (gabalja = @kradipa in the commits)** — Sole infrastructure & DevOps owner (team of 6)
+> - Azure network as code with Terraform (12 resources: VNet, 3 subnets, 3 NSGs, Private DNS), remote state with a delete lock
+> - GitHub Actions with OIDC (no stored secrets); build → ACR → swap containers on VMs via managed identity + Run Command
+> - Three VMs including a T4 GPU server; least-privilege RBAC (~13 assignments), Key Vault, 3 delete locks, 12 alerts
+> - Measured the photo pipeline: 66% of the time was model reloading → 56.2s → 17.8s per photo after the 3D team's fix
+> - Finished at about 47% of the budget (₩379k of ₩800k) with budget alerts and GPU auto-shutdown
+> - Details: [docs/infra/README.md](docs/infra/README.md)
+
 # Fit Me · 사진 한 장으로 먼저 입어 보는 3D 피팅룸
 
 > **English summary** — Fit Me is a virtual fitting service built in two weeks by a six-person team. One full-body photo plus height and weight becomes a 3D body (SAM 3D Body + Blender), a garment is draped on that body with a cloth simulation, and the service tells you whether the chosen size fits. Body measurements for the fit verdict can come from an Azure ML model. Everything runs on Azure (VMs with a T4 GPU, Azure ML, Blob Storage, Azure SQL) with Terraform and GitHub Actions CI/CD.
